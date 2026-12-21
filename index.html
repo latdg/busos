@@ -162,7 +162,7 @@ const avuiClau=d=>`${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}
 const PALETA=["#1d5fae","#2f8f6f","#b5651d","#8c4a7a","#3b4f8c","#c0392b","#00838f","#6d4c41","#5f7f1f","#b03a6e","#2c6e8f","#8a6d1c"];
 
 const map=L.map("map",{zoomSnap:.5,minZoom:9,maxZoom:18}).setView([41.93,3.03],10.5);
-map.attributionControl.setPrefix(false).addAttribution("Límits: es-atlas (INE) · Horaris: Generalitat de Catalunya · Traçats: OSRM, © OpenStreetMap · Zones i punts de venda: ATM de Girona");
+map.attributionControl.setPrefix(false).addAttribution("Límits: es-atlas (INE) · Horaris: Generalitat de Catalunya i Sarfa (NAP del Ministeri de Transports) · Traçats: OSRM, © OpenStreetMap · Zones i punts de venda: ATM de Girona");
 /* fons com el mapa dels llamps: municipis de la demarcació, sense tessel·les */
 map.createPane("fons").style.zIndex=250;
 const NOSTRES=["17022","17057","17902","17901","17205"];
