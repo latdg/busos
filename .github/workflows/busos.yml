@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "47 3 * * *"   # cada dia cap a les 4.47 / 5.47 (hora de Madrid)
   workflow_dispatch:
+  # 21.12.2026: també quan canvia el codi de la Sarfa o aquest workflow
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sarfa_extra.py"
+      - ".github/workflows/busos.yml"
 
 permissions:
   contents: write
@@ -43,6 +49,28 @@ jobs:
         with:
           path: .gtfs/gtfs.zip
           key: gtfs-${{ hashFiles('.gtfs/gtfs.zip') }}
+
+      # 21.12.2026: línia 55 (Girona - Monells - la Bisbal), que només és al GTFS de la Sarfa (NAP)
+      - name: Recupera l'última còpia bona del GTFS de la Sarfa
+        uses: actions/cache/restore@v4
+        with:
+          path: .gtfs/sarfa.zip
+          key: sarfa-${{ github.run_id }}
+          restore-keys: sarfa-
+
+      - name: Afegeix les línies de la Sarfa que no són al GTFS de la Generalitat
+        continue-on-error: true
+        env:
+          NAP_API_KEY: ${{ secrets.NAP_API_KEY }}
+        run: python scripts/sarfa_extra.py
+
+      - name: Guarda la còpia del GTFS de la Sarfa
+        if: hashFiles('.gtfs/sarfa.zip') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .gtfs/sarfa.zip
+          key: sarfa-${{ hashFiles('.gtfs/sarfa.zip') }}
 
       - name: Busca el PDF d'horaris vigent de cada línia (Moventis)
         continue-on-error: true
