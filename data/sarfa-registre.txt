@@ -1,4 +1,4 @@
-Sarfa · 01.01.2027 12.51
+Sarfa · 02.01.2027 11.50
 ✅ GTFS de la Sarfa baixat de: NAP (enllaç signat) (1590 kB)
 ⚠️ No s'ha pogut processar el GTFS de la Sarfa: el GTFS de la Sarfa no porta cap de les línies 55
 ⚠️ Torno a posar les dades de la Sarfa de l'última vegada.
